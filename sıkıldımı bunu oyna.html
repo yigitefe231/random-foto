@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>gell</title>
+
+    <style>
+        body {
+            background-color: orange;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        img {
+            width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px black;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        img:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>sıkıldın mı gel</h1>
+
+    <p style="color:white;">
+        Butona bas → yeni resim
+    </p>
+
+    <br>
+
+    <button onclick="degistir()">Tıkla</button>
+
+    <br><br>
+
+    <img id="resim" src="https://picsum.photos/300/200">
+
+    <audio id="ses" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+    <script>
+        function degistir() {
+            document.getElementById("resim").src =
+            "https://picsum.photos/300/200?" + new Date().getTime();
+
+            document.getElementById("ses").play();
+        }
+    </script>
+
+</body>
+</html>
+
+
+<script>
+function degistir() {
+    var resim = document.getElementById("resim");
+    var ses = document.getElementById("ses");
+
+    resim.src = "https://picsum.photos/300/200?" + new Date().getTime();
+
+    ses.currentTime = 0;  // sesi başa sar
+    ses.play().catch(() => {});  // hata verirse sustur
+}
+</script>
+<script>
+function rankDegistir() {
+    var ranklar = [
+        {isim: "Bronz 🥉", renk: "brown"},
+        {isim: "Gümüş 🥈", renk: "gray"},
+        {isim: "Altın 🥇", renk: "gold"},
+        {isim: "Platin 💎", renk: "lightblue"},
+        {isim: "Elmas 🔷", renk: "blue"},
+        {isim: "Master 🔥", renk: "red"}
+    ];
+
+    var rastgele = Math.floor(Math.random() * ranklar.length);
+    var secilen = ranklar[rastgele];
+
+    var yazi = document.getElementById("rank");
+
+    yazi.innerText = "Rank: " + secilen.isim;
+    yazi.style.color = secilen.renk;
+}
+</script>
